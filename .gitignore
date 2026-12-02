@@ -1,0 +1,23 @@
+# Archivos generados por el motor (se regeneran solos)
+**/Binaries/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+
+# Archivos de Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+*.ipch
+*.DotSettings.user
+
+# Otros
+*.tmp
+*.log
