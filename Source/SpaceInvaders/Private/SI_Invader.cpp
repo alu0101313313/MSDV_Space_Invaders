@@ -77,6 +77,16 @@ void ASI_Invader::BeginPlay()
 
 	bulletTemplate->bulletType = BulletType::ENEMY;
 
+	baseFireRate = fireRate;
+
+	if(AGameModeBase* GameMode = UGameplayStatics::GetGameMode(GetWorld()))
+	{
+		if(ASI_GameModeBase* MyGameMode = Cast<ASI_GameModeBase>(GameMode))
+		{
+			fireRate = baseFireRate * MyGameMode->GetFireRateMultiplier();
+		}
+	}
+
 }
 
 void ASI_Invader::Tick(float DeltaTime)
@@ -91,7 +101,6 @@ void ASI_Invader::Tick(float DeltaTime)
 
 	this->timeFromLastShot += DeltaTime;
 
-	// Fire?
 	float val = FMath::RandRange(0.0f, 1.0f);
 	if (!bFrozen && val < (1.0 - FMath::Exp(-fireRate * this->timeFromLastShot)))
 		Fire();
@@ -152,7 +161,7 @@ void ASI_Invader::NotifyActorBeginOverlap(AActor* OtherActor) {
 				return; //It's an invader bullet, so it has to be ignored
 		}
 
-		// OVerlap with other Invader is ignored
+		// Overlap with other Invader is ignored
 		if (OtherActor->IsA(ASI_Invader::StaticClass()))
 			return;
 

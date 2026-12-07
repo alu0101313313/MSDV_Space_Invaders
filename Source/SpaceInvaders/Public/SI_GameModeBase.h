@@ -46,6 +46,15 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void RegenerateSquad();
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dificulty")
+	int64 CurrentLevel;
+
+	UFUNCTION(BlueprintCallable, Category = "Dificulty")
+	float GetSpeedMultiplier() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Dificulty")
+	float GetFireRateMultiplier() const;
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -58,6 +67,19 @@ protected:
 	UFUNCTION(BlueprintCallable)
 	void OnPlayerZeroLifes();
 
+	// Increase Difficulty
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dificulty", meta = (ClampMin = "0.0"))
+	float speedIncreasePerLevel = 0.1f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dificulty", meta = (ClampMin = "0.0"))
+	float fireRateIncreasePerLevel = 0.3f;
+
+	// Max multipliers
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dificulty", meta = (ClampMin = "0.0"))
+	float maxSpeedMultiplier = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dificulty", meta = (ClampMin = "0.0"))
+	float maxFireRateMultiplier = 5.0f;
 
 private:
 	UPROPERTY(VisibleAnywhere)

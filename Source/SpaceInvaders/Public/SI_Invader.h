@@ -88,6 +88,9 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	FName downSideTag;
 
+	UPROPERTY(VisibleAnywhere)
+	float baseFireRate;
+
 	bool bFrozen;
 	bool bPause;
 

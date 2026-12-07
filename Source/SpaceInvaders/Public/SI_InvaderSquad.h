@@ -35,6 +35,13 @@ public:
 	UPROPERTY(EditAnyWhere, BlueprintReadWrite, Category = "Squad movement")
 	float verticalVelocity;
 
+	// Increase Difficulties
+	UPROPERTY(EditAnyWhere, BlueprintReadWrite, Category = "Squad movement")
+	float baseHorizontalVelocity;
+
+	UPROPERTY(EditAnyWhere, BlueprintReadWrite, Category = "Squad movement")
+	float baseVerticalVelocity;
+
 	ASI_InvaderSquad();
 
 	UFUNCTION(BlueprintCallable)

@@ -10,6 +10,7 @@
 ASI_GameModeBase::ASI_GameModeBase()
 	: spawnLocation{}
 	, spawnedInvaderSquad{}
+	, CurrentLevel{ 0 }
 {
 	DefaultPawnClass = ASI_Pawn::StaticClass();
 	PlayerControllerClass = ASI_PlayerController::StaticClass();
@@ -41,6 +42,7 @@ void ASI_GameModeBase::RegenerateSquad()
 
 void ASI_GameModeBase::OnNewSquad(int32 lifes) {
 	// GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, FString::Printf(TEXT("Nueva escuadra")));
+	++CurrentLevel;
 	RegenerateSquad();
 }
 
@@ -59,3 +61,14 @@ void ASI_GameModeBase::OnPlayerZeroLifes()
 	EndGame();
 }
 
+float ASI_GameModeBase::GetSpeedMultiplier() const
+{
+	const float speedMultiplier = 1.0f + CurrentLevel * speedIncreasePerLevel;
+	return FMath::Min(speedMultiplier, maxSpeedMultiplier);
+}
+
+float ASI_GameModeBase::GetFireRateMultiplier() const
+{
+	const float fireRateMultiplier = 1.0f + CurrentLevel * fireRateIncreasePerLevel;
+	return FMath::Min(fireRateMultiplier, maxFireRateMultiplier);
+}

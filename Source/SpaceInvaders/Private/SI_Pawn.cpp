@@ -16,13 +16,17 @@
 
 // Sets default values
 ASI_Pawn::ASI_Pawn()
-		: bFrozen(false), bPaused(false), pointsPerInvader{100}, pointsPerSquad{300}, velocity{1000}, bulletVelocity{3000}, AudioShootSound{} // nullptr
-			,
-			AudioExplosion{} // nullptr
-			,
-			MyGameMode{} // nullptr
-			,
-			playerPoints{0}, playerLifes{3}
+		: bFrozen(false)
+		, bPaused(false)
+		, pointsPerInvader{100}
+		, pointsPerSquad{300}
+		, velocity{1000}
+		, bulletVelocity{3000}
+		, AudioShootSound{}  // nullptr
+		, AudioExplosion{}    // nullptr
+		, MyGameMode{}        // nullptr
+		, playerPoints{0}
+		, playerLifes{3}
 {
 	PrimaryActorTick.bCanEverTick = true;
 

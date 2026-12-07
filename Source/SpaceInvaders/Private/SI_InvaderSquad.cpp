@@ -36,6 +36,11 @@ void ASI_InvaderSquad::BeginPlay()
 			MyGameMode->SquadOnLeftSide.BindUObject(this, &ASI_InvaderSquad::SquadOnLeftSide);
 			MyGameMode->SquadFinishesDown.BindUObject(this, &ASI_InvaderSquad::SquadFinishesDown);
 			MyGameMode->InvaderDestroyed.AddUObject(this, &ASI_InvaderSquad::RemoveInvader);
+		
+			const float speedMultiplier = MyGameMode->GetSpeedMultiplier();
+			horizontalVelocity *= speedMultiplier;
+			verticalVelocity *= speedMultiplier;
+
 		}
 	}
 
