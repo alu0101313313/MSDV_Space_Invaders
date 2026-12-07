@@ -101,7 +101,6 @@ void ASI_Pawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 		EnhancedInputComponent->BindAction(FireAction, ETriggerEvent::Started, this, &ASI_Pawn::DefenderFire);
 		EnhancedInputComponent->BindAction(PauseAction, ETriggerEvent::Triggered, this, &ASI_Pawn::PauseGame);
 	}
-
 }
 
 void ASI_Pawn::DefenderMoveRight(const FInputActionValue& Value)
