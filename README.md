@@ -22,9 +22,6 @@ En él, nos hemos encargado de realizar el proyecto desde cero, y utilizando los
   1. [ ] Cambios realizados respecto al proyecto inicial
   2. [ ] Modificación realizada 1:
   3. [ ] Modificación realizada 2:
-  4. [ ] Modificación realizada 3:
-  5. [ ] Modificación realizada 4:
-  6. [ ] Modificación realizada 5:
 
 ## 3. Desarrollo
 
@@ -75,7 +72,68 @@ Finalmente en el código, podemos ver cada función en la que permitimos como po
 
 - [x] Cambios realizados respecto al proyecto inicial
 
-### Modificación realizada 1: 
+### 3.2 Modificación realizada 1: Sistema de Puntuación Máxima
+
+Con esta modificación buscabamos tener un sistema de puntuación que registrase la puntuación máxima en el juego. Para ello, tratamos de contemplar que este valor aparezca en cada partida, y que este se actualice en tiempo real cuando se ejecute.
+
+Para ello utilizamos dos clases que derivan de _USaveGame_ y _UGameInstance_.
+Con la primera clase tendriamos el valor que escribimos en disco para que se mantenga en cada partida con el valor máximo, mientras que con la segunda clase lo que queremos es permitir que este valor se mantenga en toda la ejecucción del juego.
+
+Por ello, en la clase que deriva de _UGameInstance_, queremos cargar la puntuación en disco al inicio y cada vez que se supere, o al final del partida guardaremos en disco por ello accedemos a este al inicio y al final con los siguientes metodos:
+
+```C++
+void USI_GameInstance::Init()
+{
+  Super::Init();
+
+  if (UGameplayStatics::DoesSaveGameExist(SaveSlotName, 0))
+  {
+    if (USI_SaveGame *Loaded = Cast<USI_SaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, 0)))
+    {
+      HighScore = Loaded->HighScore;
+    }
+  }
+}
+
+```
+
+```C++
+void USI_GameInstance::SubmitScore(int64 NewScore)
+{
+  if (NewScore <= HighScore)
+  {
+    return;
+  }
+
+  HighScore = NewScore;
+
+  USI_SaveGame *SaveObj = Cast<USI_SaveGame>(UGameplayStatics::CreateSaveGameObject(USI_SaveGame::StaticClass()));
+  
+  if (SaveObj)
+  {
+    SaveObj->HighScore = HighScore;
+    UGameplayStatics::SaveGameToSlot(SaveObj, SaveSlotName, 0);
+  }
+}
+```
+
+A partir de aquí, lo que tenemos que hacer es detectar cada una de las llamadas que da al sumar puntos al jugador, y al perder la partida para que se llame a la segunda función, con la intención de que en todo momento se escriba el nuevo valor de puntuación máxima.
+
+Con esta implementación permitimos que si se cierra el juego en medio de la partida y aun se haya registrado una nueva puntuación máxima, esta no se pierda.
+
+Luego para poder hacer funcional de forma visible esta función lo que nos encargamos es de añadir una serie de opciones en el proyecto.
+
+Por parte de la clase que deriva del _UGameInstante_, debemos indicar en las opciones del proyecto que estamos utilzando uesta clase para que haga efecto su función.
+
+![GameInstance](./Media/gi_options.png)
+
+Luego en el _HUD_ del juego lo que nos encargamos es de duplicar el de la puntuación de la partida, pero con la diferencia de añadir un nuevo _Bind_ en la que trataremos de acceder al getter de la puntuación máxima permitiendo que se consiga actualizar en todo momento el valor.
+
+![GetMaxScore](./Media/getMaxScore.png)
+
+### 3.3 Modificación realizada 2: Incremento Dificultad
+
+
 
 ## 4. Conclusiones
 Gracias a esta práctica, podemos tener unas nociones esenciales de como 

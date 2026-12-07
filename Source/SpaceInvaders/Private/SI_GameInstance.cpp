@@ -10,7 +10,6 @@ void USI_GameInstance::Init()
 {
   Super::Init();
 
-  // Cargar el récord al arrancar el juego
   if (UGameplayStatics::DoesSaveGameExist(SaveSlotName, 0))
   {
     if (USI_SaveGame *Loaded = Cast<USI_SaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, 0)))
