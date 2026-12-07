@@ -72,7 +72,7 @@ void ASI_Pawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 }
 ```
 
-[x] Cambios realizados respecto al proyecto inicial
+- [x] Cambios realizados respecto al proyecto inicial
 
 Finalmente en el código, podemos ver cada función en la que permitimos como por ejemplo, hacemos el movimiento del personaje, como implementamos un menú de pausa para que se pause el juego, o que el propio personaje dispare laseres que derriben las naves enemigas.
 
